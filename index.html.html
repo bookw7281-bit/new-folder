@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>One Month of Us ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  color:#5a1a2f;
+  overflow-x:hidden;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:.8;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:0}
+  10%{opacity:1}
+  100%{transform:translateY(-100vh);opacity:0}
+}
+
+/* Hero */
+header{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+header h1{
+  font-family:'Great Vibes',cursive;
+  font-size:4rem;
+  color:#8b1e3f;
+}
+header p{
+  margin-top:15px;
+  font-size:1.2rem;
+}
+
+/* Sections */
+section{
+  padding:80px 12%;
+  background:#fff;
+}
+.title{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:2.3rem;
+  color:#c9184a;
+  margin-bottom:40px;
+}
+
+/* Cards */
+.card{
+  background:#fff0f3;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,.1);
+  margin-bottom:30px;
+}
+
+/* Timeline */
+.timeline div{
+  margin:15px 0;
+  font-size:1.1rem;
+}
+
+/* Polaroid photos */
+.photos{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.photo{
+  background:white;
+  padding:10px;
+  width:200px;
+  transform:rotate(-3deg);
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+.photo img{
+  width:100%;
+}
+.photo p{
+  text-align:center;
+  font-size:.85rem;
+  margin-top:8px;
+}
+
+/* Buttons */
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#c9184a;
+  color:white;
+  cursor:pointer;
+  margin-top:15px;
+}
+button:hover{background:#a4133c}
+
+/* Letter */
+.letter{
+  background:#fff8f9;
+  padding:35px;
+  border-radius:20px;
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;
+  line-height:1.8;
+  position:relative;
+}
+.letter::after{
+  content:"❤️";
+  position:absolute;
+  top:-10px;
+  right:-10px;
+  font-size:2rem;
+}
+
+/* Footer */
+footer{
+  background:#ffccd5;
+  text-align:center;
+  padding:25px;
+  font-size:.9rem;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  header h1{font-size:2.8rem}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="music" autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+  <div>
+    <h1>One Month of Us ❤️</h1>
+    <p id="typeText"></p>
+    <small>🎧 Best experienced with earphones</small>
+  </div>
+</header>
+
+<section>
+  <div class="title">Our Little Timeline 💕</div>
+  <div class="timeline card">
+    💗 First Chat<br>
+    💞 First Call<br>
+    ❤️ One Beautiful Month Completed
+  </div>
+</section>
+
+<section>
+  <div class="title">Why You Mean So Much 💝</div>
+  <div class="card">You make ordinary days feel special.</div>
+  <div class="card">Your presence feels warm and safe.</div>
+  <div class="card">This is just one month, yet it already matters so much.</div>
+</section>
+
+<section>
+  <div class="title">Our Memories 📸</div>
+  <div class="photos">
+    <div class="photo">
+      <img src="https://via.placeholder.com/200x220">
+      <p>This day felt different 💗</p>
+    </div>
+    <div class="photo">
+      <img src="https://via.placeholder.com/200x220">
+      <p>I smiled a lot that day 💕</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="title">A Small Love Letter 💌</div>
+  <div class="letter">
+    Dear You,<br><br>
+    One month ago, something beautiful started.
+    I didn’t know how gently you’d become a part of my days.
+    This page is just a small reminder — you matter to me.
+    <br><br>
+    Always 💖
+  </div>
+</section>
+
+<section>
+  <div class="title">Tiny Surprise 🎁</div>
+  <div class="card">
+    <button onclick="explodeHearts()">Click Me 💥❤️</button>
+  </div>
+</section>
+
+<footer>
+  Made with endless love 💕 | Happy One Month
+</footer>
+
+<script>
+// Floating hearts
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML=["❤️","💗","💞","💕"][Math.floor(Math.random()*4)];
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,350);
+
+// Typewriter text
+const text="30 days • countless smiles • one beautiful story";
+let i=0;
+function type(){
+  if(i<text.length){
+    document.getElementById("typeText").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,80);
+  }
+}
+type();
+
+// Heart explosion
+function explodeHearts(){
+  for(let i=0;i<30;i++){
+    setTimeout(createHeart,i*100);
+  }
+}
+</script>
+
+</body>
+</html>
